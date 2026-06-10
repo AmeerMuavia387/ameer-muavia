@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ameer Muavia – Computer Science student, software engineer, and aspiring researcher from Pakistan. Specializing in Full Stack Development, React.js, Node.js, and automation.">
+<meta name="keywords" content="Ameer Muavia, Computer Science, Software Engineering, Full Stack Development, React.js, Node.js, Pakistan, University of Layyah">
+<meta name="author" content="Ameer Muavia">
+<title>Ameer Muavia | CS Student & Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-900: #0f2a4e;
+    --blue-700: #1a4a8a;
+    --blue-600: #1d5bb5;
+    --blue-500: #2563eb;
+    --blue-400: #3b82f6;
+    --blue-100: #dbeafe;
+    --blue-50:  #eff6ff;
+    --green-600: #16a34a;
+    --green-400: #4ade80;
+    --green-100: #dcfce7;
+    --white:    #ffffff;
+    --gray-900: #111827;
+    --gray-700: #374151;
+    --gray-500: #6b7280;
+    --gray-300: #d1d5db;
+    --gray-100: #f3f4f6;
+    --gray-50:  #f9fafb;
+    --radius:   10px;
+    --shadow:   0 4px 24px rgba(15,42,78,0.10);
+    --shadow-lg:0 8px 40px rgba(15,42,78,0.15);
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body:    'Inter', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--gray-900);
+    background: var(--white);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1.5px solid var(--blue-100);
+    box-shadow: 0 2px 12px rgba(15,42,78,0.07);
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 64px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 700; font-size: 1.2rem;
+    color: var(--blue-700);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--green-600); }
+  .nav-links {
+    display: flex; gap: 0.25rem; list-style: none;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 500;
+    color: var(--gray-700); text-decoration: none;
+    padding: 0.4rem 0.7rem; border-radius: 6px;
+    transition: background 0.18s, color 0.18s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { background: var(--blue-50); color: var(--blue-600); }
+
+  /* ── LAYOUT ── */
+  .page { display: none; }
+  .page.active { display: block; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+  section { padding: 5rem 0; }
+  section:nth-child(even) { background: var(--gray-50); }
+
+  /* ── TYPOGRAPHY ── */
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height: 1.2; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -0.03em; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.02em; }
+  h3 { font-size: 1.2rem; }
+  p { color: var(--gray-700); }
+
+  .section-label {
+    display: inline-block;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue-600);
+    background: var(--blue-50);
+    border: 1px solid var(--blue-100);
+    padding: 0.3rem 0.8rem; border-radius: 20px;
+    margin-bottom: 1rem;
+  }
+  .section-title { margin-bottom: 0.6rem; }
+  .section-sub { color: var(--gray-500); font-size: 1.05rem; margin-bottom: 3rem; max-width: 600px; }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--font-display); font-weight: 600; font-size: 0.9rem;
+    padding: 0.75rem 1.6rem; border-radius: var(--radius);
+    text-decoration: none; cursor: pointer; border: none;
+    transition: transform 0.15s, box-shadow 0.15s, background 0.18s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary {
+    background: var(--blue-600); color: var(--white);
+    box-shadow: 0 4px 14px rgba(29,91,181,0.35);
+  }
+  .btn-primary:hover { background: var(--blue-700); box-shadow: 0 6px 20px rgba(29,91,181,0.45); }
+  .btn-outline {
+    background: transparent; color: var(--blue-600);
+    border: 2px solid var(--blue-400);
+  }
+  .btn-outline:hover { background: var(--blue-50); }
+  .btn-green {
+    background: var(--green-600); color: var(--white);
+    box-shadow: 0 4px 14px rgba(22,163,74,0.30);
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border: 1.5px solid var(--gray-300);
+    border-radius: var(--radius);
+    padding: 1.6rem 1.8rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .card-grid { display: grid; gap: 1.5rem; }
+  .card-grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .card-grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    font-size: 0.72rem; font-weight: 600;
+    padding: 0.25rem 0.7rem; border-radius: 20px;
+    letter-spacing: 0.04em;
+  }
+  .badge-blue  { background: var(--blue-100);  color: var(--blue-700); }
+  .badge-green { background: var(--green-100); color: var(--green-600); }
+  .badge-gray  { background: var(--gray-100);  color: var(--gray-700); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 48px; height: 4px; border-radius: 2px;
+    background: linear-gradient(90deg, var(--blue-500), var(--green-400));
+    margin: 1rem 0 2rem;
+  }
+
+  /* ════════════════ HOME PAGE ════════════════ */
+  .hero {
+    background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-700) 55%, #1a5c8a 100%);
+    color: var(--white);
+    padding: 7rem 0 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 40%, rgba(74,222,128,0.12), transparent),
+      radial-gradient(ellipse 50% 70% at 20% 80%, rgba(59,130,246,0.15), transparent);
+    pointer-events: none;
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: center; gap: 3rem; position: relative;
+  }
+  .hero-eyebrow {
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--green-400); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .hero-eyebrow::before { content: ''; width: 24px; height: 2px; background: var(--green-400); }
+  .hero h1 { color: var(--white); margin-bottom: 1rem; }
+  .hero-tagline {
+    font-size: 1.1rem; color: rgba(255,255,255,0.8);
+    margin-bottom: 2rem; max-width: 520px; line-height: 1.75;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .hero-avatar {
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-400), var(--green-400));
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 3.5rem; font-weight: 700; color: var(--white);
+    border: 4px solid rgba(255,255,255,0.2);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    flex-shrink: 0;
+  }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .hero-stat-num {
+    font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--white);
+    line-height: 1;
+  }
+  .hero-stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.6); margin-top: 0.3rem; }
+
+  .skills-preview { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .skills-preview .badge { font-size: 0.78rem; }
+
+  /* ════════════════ ABOUT PAGE ════════════════ */
+  .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 3.5rem; align-items: start; }
+  .about-sidebar .avatar-lg {
+    width: 180px; height: 180px; border-radius: 16px;
+    background: linear-gradient(135deg, var(--blue-600), var(--green-600));
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 3rem; font-weight: 700; color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+  .about-info-item { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.9rem; }
+  .about-info-icon { font-size: 1rem; width: 20px; flex-shrink: 0; }
+  .about-info-text { font-size: 0.88rem; color: var(--gray-700); }
+  .about-info-label { font-size: 0.72rem; font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.06em; }
+  .mission-box {
+    background: linear-gradient(135deg, var(--blue-50), var(--green-100));
+    border: 1.5px solid var(--blue-100);
+    border-radius: var(--radius);
+    padding: 1.6rem 2rem;
+    margin-top: 2rem;
+  }
+  .mission-box blockquote {
+    font-family: var(--font-display);
+    font-size: 1.05rem; font-style: italic; color: var(--blue-900);
+    line-height: 1.65;
+    border-left: 3px solid var(--blue-500);
+    padding-left: 1.2rem;
+  }
+
+  /* ════════════════ EDUCATION PAGE ════════════════ */
+  .timeline { position: relative; padding-left: 2.5rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 10px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--blue-500), var(--green-400));
+    border-radius: 2px;
+  }
+  .timeline-item { position: relative; margin-bottom: 2.5rem; }
+  .timeline-dot {
+    position: absolute; left: -2.5rem;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--blue-600); border: 3px solid var(--white);
+    box-shadow: 0 0 0 3px var(--blue-200, #bfdbfe);
+    top: 6px;
+  }
+  .timeline-dot.green { background: var(--green-600); box-shadow: 0 0 0 3px var(--green-100); }
+  .timeline-meta { font-size: 0.78rem; color: var(--blue-600); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.4rem; }
+  .timeline-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .timeline-inst { color: var(--gray-600, #4b5563); font-size: 0.95rem; margin-bottom: 0.5rem; }
+  .timeline-body { color: var(--gray-600, #4b5563); font-size: 0.9rem; }
+
+  /* ════════════════ SKILLS PAGE ════════════════ */
+  .skill-category { margin-bottom: 2.5rem; }
+  .skill-category-title {
+    font-family: var(--font-display); font-weight: 600; font-size: 0.88rem;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--blue-700);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .skill-category-title::before {
+    content: ''; width: 12px; height: 12px; border-radius: 3px;
+    background: var(--blue-500);
+    flex-shrink: 0;
+  }
+  .skill-category.green .skill-category-title::before { background: var(--green-600); }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .skill-pill {
+    font-size: 0.85rem; font-weight: 500;
+    padding: 0.45rem 1rem; border-radius: 8px;
+    background: var(--white); border: 1.5px solid var(--gray-300);
+    color: var(--gray-700);
+    display: flex; align-items: center; gap: 0.4rem;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .skill-pill:hover { border-color: var(--blue-400); color: var(--blue-700); background: var(--blue-50); }
+  .skill-pill span { font-size: 1em; }
+
+  /* ════════════════ ACHIEVEMENTS ════════════════ */
+  .achievement-card {
+    background: var(--white); border-radius: var(--radius);
+    border: 1.5px solid var(--gray-300);
+    padding: 1.6rem 1.8rem;
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    box-shadow: var(--shadow);
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+  .achievement-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .achievement-icon {
+    width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+  .ach-gold  { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+  .ach-blue  { background: linear-gradient(135deg, var(--blue-400), var(--blue-600)); }
+  .ach-green { background: linear-gradient(135deg, var(--green-400), var(--green-600)); }
+  .achievement-body { flex: 1; }
+  .achievement-body h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+  .achievement-body p { font-size: 0.88rem; color: var(--gray-600, #4b5563); }
+
+  /* ════════════════ PROJECTS ════════════════ */
+  .project-placeholder {
+    border: 2px dashed var(--blue-300, #93c5fd);
+    border-radius: var(--radius);
+    padding: 2rem;
+    text-align: center;
+    background: var(--blue-50);
+    color: var(--gray-500);
+  }
+  .project-placeholder .ph-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+  .project-placeholder h3 { font-size: 1rem; color: var(--blue-700); margin-bottom: 0.4rem; }
+  .project-placeholder p { font-size: 0.85rem; max-width: 260px; margin: 0 auto; }
+
+  /* ════════════════ PUBLICATIONS ════════════════ */
+  .orcid-banner {
+    background: linear-gradient(135deg, var(--blue-900), var(--blue-700));
+    color: var(--white); border-radius: var(--radius);
+    padding: 2.2rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem; flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .orcid-logo { font-size: 2.5rem; }
+  .orcid-text h3 { color: var(--white); font-size: 1.1rem; margin-bottom: 0.4rem; }
+  .orcid-text p { color: rgba(255,255,255,0.75); font-size: 0.9rem; }
+  .orcid-id { font-family: monospace; font-size: 0.85rem; color: var(--green-400); margin-top: 0.4rem; }
+
+  /* ════════════════ SOCIAL ════════════════ */
+  .social-card {
+    background: var(--white); border-radius: var(--radius);
+    border: 1.5px solid var(--gray-300);
+    padding: 1.4rem 1.6rem;
+    display: flex; align-items: center; gap: 1rem;
+    box-shadow: var(--shadow);
+    text-decoration: none; color: var(--gray-900);
+    transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+  }
+  .social-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--blue-400); }
+  .social-icon {
+    width: 46px; height: 46px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .social-card h4 { font-size: 0.95rem; margin-bottom: 0.15rem; }
+  .social-card p { font-size: 0.8rem; color: var(--gray-500); }
+
+  /* ════════════════ CONTACT ════════════════ */
+  .contact-form {
+    background: var(--white); border: 1.5px solid var(--gray-300);
+    border-radius: var(--radius); padding: 2.5rem;
+    box-shadow: var(--shadow);
+  }
+  .form-group { margin-bottom: 1.4rem; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--gray-700); margin-bottom: 0.4rem; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 0.8rem 1rem;
+    border: 1.5px solid var(--gray-300); border-radius: 8px;
+    font-family: var(--font-body); font-size: 0.92rem; color: var(--gray-900);
+    background: var(--white);
+    transition: border-color 0.18s, box-shadow 0.18s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: var(--blue-500);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+  }
+  .form-group textarea { min-height: 140px; resize: vertical; }
+  .contact-info-item {
+    display: flex; align-items: center; gap: 0.8rem;
+    padding: 1rem 1.2rem; border-radius: var(--radius);
+    background: var(--blue-50); border: 1px solid var(--blue-100);
+    margin-bottom: 1rem;
+    text-decoration: none; color: var(--gray-900);
+  }
+  .contact-icon { font-size: 1.3rem; }
+
+  /* ════════════════ CERTIFICATIONS ════════════════ */
+  .cert-card {
+    display: flex; align-items: center; gap: 1.2rem;
+    background: var(--white); border-radius: var(--radius);
+    border: 1.5px solid var(--gray-300);
+    padding: 1.3rem 1.6rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.18s;
+  }
+  .cert-card:hover { transform: translateY(-2px); }
+  .cert-logo {
+    width: 52px; height: 52px; border-radius: 10px;
+    background: linear-gradient(135deg, #0076CE, #00a6e1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; flex-shrink: 0;
+  }
+  .cert-placeholder {
+    border: 2px dashed var(--gray-300); background: var(--gray-50);
+  }
+  .cert-placeholder .cert-logo { background: var(--gray-100); }
+
+  /* ════════════════ RESEARCH ════════════════ */
+  .interest-chip {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.5rem 1rem; border-radius: 8px;
+    background: var(--white); border: 1.5px solid var(--blue-200, #bfdbfe);
+    color: var(--blue-700); font-size: 0.87rem; font-weight: 500;
+    margin: 0.3rem;
+  }
+
+  /* ════════════════ PAGE HEADER ════════════════ */
+  .page-header {
+    background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-700) 100%);
+    color: var(--white); padding: 4rem 0 3.5rem;
+    position: relative; overflow: hidden;
+  }
+  .page-header::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--blue-400), var(--green-400), var(--blue-400));
+  }
+  .page-header .section-label { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: var(--green-400); }
+  .page-header h1 { color: var(--white); font-size: clamp(1.8rem, 4vw, 2.8rem); }
+  .page-header p { color: rgba(255,255,255,0.75); font-size: 1rem; max-width: 550px; }
+
+  /* ════════════════ FOOTER ════════════════ */
+  footer {
+    background: var(--blue-900);
+    color: rgba(255,255,255,0.7);
+    padding: 3rem 0 2rem;
+    text-align: center;
+  }
+  footer .footer-name { color: var(--white); font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; }
+  footer p { font-size: 0.85rem; }
+  footer a { color: var(--green-400); text-decoration: none; }
+  .footer-links { display: flex; justify-content: center; gap: 1.5rem; margin: 1rem 0; flex-wrap: wrap; }
+  .footer-links a { color: rgba(255,255,255,0.6); font-size: 0.85rem; text-decoration: none; transition: color 0.15s; }
+  .footer-links a:hover { color: var(--white); }
+
+  /* ════════════════ UTILITY ════════════════ */
+  .text-center { text-align: center; }
+  .text-center .section-sub { margin-left: auto; margin-right: auto; }
+  .text-center .divider { margin-left: auto; margin-right: auto; }
+  .mt-1 { margin-top: 0.5rem; }
+  .mt-2 { margin-top: 1rem; }
+  .mt-3 { margin-top: 1.5rem; }
+  .mt-4 { margin-top: 2rem; }
+  .mb-3 { margin-bottom: 1.5rem; }
+  .mb-4 { margin-bottom: 2rem; }
+  .gap-2 { gap: 1rem; }
+  .flex { display: flex; }
+  .flex-wrap { flex-wrap: wrap; }
+  .items-center { align-items: center; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-avatar { width: 120px; height: 120px; font-size: 2.4rem; }
+    .hero-stats { gap: 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-sidebar .avatar-lg { width: 120px; height: 120px; font-size: 2rem; }
+    section { padding: 3.5rem 0; }
+    .orcid-banner { flex-direction: column; }
+    .mobile-menu-btn { display: flex; }
+  }
+  .mobile-nav-toggle {
+    display: none;
+    cursor: pointer; padding: 0.5rem; border: none; background: none;
+    flex-direction: column; gap: 5px;
+  }
+  .mobile-nav-toggle span {
+    width: 24px; height: 2px; background: var(--gray-700);
+    display: block; border-radius: 2px;
+  }
+  @media (max-width: 768px) {
+    .mobile-nav-toggle { display: flex; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: absolute; top: 64px; left: 0; right: 0;
+      background: var(--white);
+      border-bottom: 1.5px solid var(--blue-100);
+      padding: 1rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ NAVIGATION ══════════════ -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" onclick="showPage('home')">Ameer <span>Muavia</span></a>
+    <button class="mobile-nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#" onclick="showPage('home')">Home</a></li>
+      <li><a href="#" onclick="showPage('about')">About</a></li>
+      <li><a href="#" onclick="showPage('education')">Education</a></li>
+      <li><a href="#" onclick="showPage('skills')">Skills</a></li>
+      <li><a href="#" onclick="showPage('research')">Research</a></li>
+      <li><a href="#" onclick="showPage('achievements')">Awards</a></li>
+      <li><a href="#" onclick="showPage('projects')">Projects</a></li>
+      <li><a href="#" onclick="showPage('publications')">Publications</a></li>
+      <li><a href="#" onclick="showPage('certifications')">Certifications</a></li>
+      <li><a href="#" onclick="showPage('social')">Social</a></li>
+      <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══════════════ HOME PAGE ══════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">Computer Science Student &amp; Software Engineer</div>
+          <h1>Ameer Muavia</h1>
+          <p class="hero-tagline">Building practical software solutions while pursuing academic excellence. Passionate about full stack development, automation, and emerging technologies.</p>
+          <div class="hero-ctas">
+            <a href="#" class="btn btn-primary" onclick="showPage('projects')">🚀 View Projects</a>
+            <a href="#" class="btn btn-outline" style="border-color:rgba(255,255,255,0.5);color:#fff;" onclick="showPage('contact')">📬 Get in Touch</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-num">2024</div>
+              <div class="hero-stat-label">Started CS Degree</div>
+            </div>
+            <div>
+              <div class="hero-stat-num">16+</div>
+              <div class="hero-stat-label">Technologies</div>
+            </div>
+            <div>
+              <div class="hero-stat-num">🇵🇰</div>
+              <div class="hero-stat-label">Pakistan</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-avatar">AM</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills Preview -->
+  <section>
+    <div class="container">
+      <span class="section-label">What I Work With</span>
+      <h2 class="section-title">Technical Skills &amp; Interests</h2>
+      <div class="divider"></div>
+      <p class="section-sub">From frontend interfaces to backend APIs and workflow automation — here's a snapshot of my current technical stack.</p>
+      <div class="card-grid card-grid-3">
+        <div class="card">
+          <div style="font-size:2rem;margin-bottom:0.8rem">🎨</div>
+          <h3>Frontend Development</h3>
+          <p style="font-size:0.88rem;margin:0.5rem 0 1rem">Building responsive, user-friendly interfaces with modern frameworks.</p>
+          <div class="skills-preview">
+            <span class="badge badge-blue">React.js</span>
+            <span class="badge badge-blue">JavaScript</span>
+            <span class="badge badge-gray">HTML/CSS</span>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-size:2rem;margin-bottom:0.8rem">⚙️</div>
+          <h3>Backend Development</h3>
+          <p style="font-size:0.88rem;margin:0.5rem 0 1rem">Designing and building robust server-side APIs and application logic.</p>
+          <div class="skills-preview">
+            <span class="badge badge-blue">Node.js</span>
+            <span class="badge badge-blue">REST APIs</span>
+            <span class="badge badge-gray">Express.js</span>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-size:2rem;margin-bottom:0.8rem">🤖</div>
+          <h3>Automation</h3>
+          <p style="font-size:0.88rem;margin:0.5rem 0 1rem">Streamlining workflows with no-code and low-code automation platforms.</p>
+          <div class="skills-preview">
+            <span class="badge badge-green">n8n</span>
+            <span class="badge badge-green">Go High Level</span>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem">
+        <a href="#" class="btn btn-outline" onclick="showPage('skills')">View Full Skills →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick About -->
+  <section style="background:var(--gray-50)">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center">
+        <div>
+          <span class="section-label">About Me</span>
+          <h2 class="section-title">Driven by curiosity, built for impact</h2>
+          <div class="divider"></div>
+          <p style="margin-bottom:1rem">I am a first-year BS Computer Science student at the University of Layyah, Pakistan. My journey in software development is fueled by a genuine passion for creating practical solutions to real-world problems.</p>
+          <p style="margin-bottom:1.5rem">Whether it's crafting full stack web applications, building automated workflows, or exploring new research areas in computer science, I approach every challenge with dedication and a growth mindset.</p>
+          <a href="#" class="btn btn-primary" onclick="showPage('about')">Read My Story →</a>
+        </div>
+        <div>
+          <div class="card" style="border-color:var(--blue-200,#bfdbfe)">
+            <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue-600);margin-bottom:1rem">Highlights</div>
+            <div style="display:flex;flex-direction:column;gap:0.9rem">
+              <div style="display:flex;gap:0.8rem;align-items:center">
+                <div style="width:36px;height:36px;background:var(--green-100);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">🏆</div>
+                <div>
+                  <div style="font-weight:600;font-size:0.9rem">Hunhar Scholarship</div>
+                  <div style="font-size:0.78rem;color:var(--gray-500)">Government of Punjab</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:0.8rem;align-items:center">
+                <div style="width:36px;height:36px;background:var(--blue-100);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">💻</div>
+                <div>
+                  <div style="font-weight:600;font-size:0.9rem">Laptop Award</div>
+                  <div style="font-size:0.78rem;color:var(--gray-500)">Government of Punjab</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:0.8rem;align-items:center">
+                <div style="width:36px;height:36px;background:var(--gray-100);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">🎓</div>
+                <div>
+                  <div style="font-weight:600;font-size:0.9rem">Student Representative</div>
+                  <div style="font-size:0.78rem;color:var(--gray-500)">District Education Office, Layyah</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:0.8rem;align-items:center">
+                <div style="width:36px;height:36px;background:var(--blue-50);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">🔬</div>
+                <div>
+                  <div style="font-weight:600;font-size:0.9rem">ORCID Researcher Profile</div>
+                  <div style="font-size:0.78rem;color:var(--gray-500)">Active academic identity</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background:linear-gradient(135deg,var(--blue-900),var(--blue-700));color:var(--white);text-align:center;padding:4rem 0">
+    <div class="container">
+      <h2 style="color:var(--white);margin-bottom:0.8rem">Let's Connect &amp; Collaborate</h2>
+      <p style="color:rgba(255,255,255,0.75);max-width:480px;margin:0 auto 2rem">Open to academic collaborations, software projects, internships, and networking opportunities.</p>
+      <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap">
+        <a href="#" class="btn btn-green" onclick="showPage('contact')">📬 Contact Me</a>
+        <a href="https://orcid.org/0009-0002-8815-2692" target="_blank" class="btn btn-outline" style="border-color:rgba(255,255,255,0.4);color:#fff">🔬 ORCID Profile</a>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end home -->
+
+<!-- ══════════════ ABOUT PAGE ══════════════ -->
+<div id="page-about" class="page">
+  <div class="page-header">
+    <div class="container">
+      <span class="section-label">About Me</span>
+      <h1>Ameer Muavia</h1>
+      <p>CS Student · Software Engineer · Aspiring Researcher · Pakistan</p>
+    </div>
+  </div>
+  <section>
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-sidebar">
+          <div class="avatar-lg">AM</div>
+          <div class="about-info-item">
+            <span class="about-info-icon">🎓</span>
+            <div>
+              <div class="about-info-label">University</div>
+              <div class="about-info-text">University of Layyah</div>
+            </div>
+          </div>
+          <div class="about-info-item">
+            <span class="about-info-icon">📚</span>
+            <div>
+              <div class="about-info-label">Degree</div>
+              <div class="about-info-text">BS Computer Science (2024–2028)</div>
+            </div>
+          </div>
+          <div class="about-info-item">
+            <span class="about-info-icon">🌍</span>
+            <div>
+              <div class="about-info-label">Location</div>
+              <div class="about-info-text">Layyah, Punjab, Pakistan</div>
+            </div>
+          </div>
+          <div class="about-info-item">
+            <span class="about-info-icon">📧</span>
+            <div>
+              <div class="about-info-label">Email</div>
+              <div class="about-info-text">ameerfreelancer3@gmail.com</div>
+            </div>
+          </div>
+          <div class="about-info-item">
+            <span class="about-info-icon">🔬</span>
+            <div>
+              <div class="about-info-label">ORCID</div>
+              <div class="about-info-text" style="font-size:0.78rem">0009-0002-8815-2692</div>
+            </div>
+          </div>
+          <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:0.6rem">
+            <a href="#" class="btn btn-primary" onclick="showPage('contact')" style="font-size:0.82rem;padding:0.6rem 1.2rem">📬 Contact Me</a>
+            <a href="https://orcid.org/0009-0002-8815-2692" target="_blank" class="btn btn-outline" style="font-size:0.82rem;padding:0.6rem 1.2rem">🔬 ORCID Profile</a>
+          </div>
+        </div>
+        <div>
+          <span class="section-label">Biography</span>
+          <h2 class="section-title">My Story</h2>
+          <div class="divider"></div>
+          <p style="margin-bottom:1rem">I'm Ameer Muavia, a Computer Science student at the University of Layyah in Punjab, Pakistan, currently in the first year of my BS Computer Science programme. My passion for technology began long before university, driven by a desire to understand how software shapes the modern world.</p>
+          <p style="margin-bottom:1rem">Throughout my academic journey, I have developed a strong foundation in software development — from building responsive web frontends with React.js to designing RESTful APIs with Node.js. I'm equally fascinated by automation tools like n8n and Go High Level, which I use to streamline repetitive processes and build smarter workflows.</p>
+          <p style="margin-bottom:1.5rem">Beyond technical skills, I believe in the value of academic rigor. I have established an ORCID researcher profile to document and share my academic contributions, and I intend to publish research that bridges practical software engineering with computer science theory.</p>
+
+          <h3 style="margin-bottom:0.6rem">Career Goals</h3>
+          <p style="margin-bottom:1rem">My short-term goal is to develop a strong portfolio of full stack projects that demonstrate my capabilities to future employers and collaborators. In the medium term, I aim to contribute to open-source software and engage with the broader developer community. Long-term, I aspire to become a software architect or researcher, combining technical expertise with academic insight to tackle complex challenges in computer science.</p>
+
+          <h3 style="margin-bottom:0.6rem">Interests &amp; Hobbies</h3>
+          <p style="margin-bottom:1.5rem">Outside of coding, I stay current with emerging technology trends, follow developments in AI and web technologies, and engage with online learning communities. I believe continuous learning is the foundation of professional growth.</p>
+
+          <div class="mission-box">
+            <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue-600);margin-bottom:0.8rem">Personal Mission</div>
+            <blockquote>"To build software that solves real problems, contribute meaningfully to the academic community, and inspire the next generation of developers in Pakistan through dedication, curiosity, and a commitment to continuous improvement."</blockquote>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════ EDUCATION PAGE ══════════════ -->
+<div id="page-education" class="page">
+  <div class="page-header">
+    <div class="container">
+      <span class="section-label">Education</span>
+      <h1>Academic Background</h1>
+      <p>Tracing the foundation of my knowledge and academic growth</p>
+    </div>
+  </div>
+  <section>
+    <div class="container" style="max-width:760px">
+      <span class="section-label">Timeline</span>
+      <h2 class="section-title">Educational Journey</h2>
+      <div class="divider"></div>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="card">
+            <div class="timeline-meta">📅 August 2024 – August 2028 &nbsp;·&nbsp; Current</div>
+            <div class="timeline-title">BS Computer Science</div>
+            <div class="timeline-inst">🏛️ University of Layyah, Punjab, Pakistan</div>
+            <div class="timeline-body">
+              <p style="margin-bottom:0.8rem">Pursuing a four-year Bachelor of Science degree in Computer Science, building deep expertise in programming, algorithms, software engineering, databases, and computer networks.</p>
+              <p style="margin-bottom:0.8rem"><strong>Key focus areas:</strong> Software Engineering, Web Development, Database Systems, Object-Oriented Programming, Data Structures &amp; Algorithms, Operating Systems.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.8rem">
+                <span class="badge badge-blue">In Progress</span>
+                <span class="badge badge-green">Full Stack Dev</span>
+                <span class="badge badge-gray">Computer Science</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot green"></div>
+          <div class="card">
+            <div class="timeline-meta">📅 May 2022 – May 2024 &nbsp;·&nbsp; Completed</div>
+            <div class="timeline-title">Intermediate — HSSC (F.Sc / ICS)</div>
+            <div class="timeline-inst">🏫 Government Associate College Chobara, Layyah, Punjab, Pakistan</div>
+            <div class="timeline-body">
+              <p style="margin-bottom:0.8rem">Completed higher secondary school certificate with a focus on science and computer subjects, establishing a strong academic base for further studies in Computer Science.</p>
+              <p><strong>Notable outcome:</strong> Qualified for the Hunhar Scholarship and Laptop Award from the Government of Punjab, recognizing academic achievement and merit.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.8rem">
+                <span class="badge badge-green">Completed</span>
+                <span class="badge badge-gray">HSSC</span>
+                <span class="badge" style="background:#fef9c3;color:#854d0e">Scholarship Recipient</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="card" style="margin-top:2.5rem;background:var(--blue-50);border-color:var(--blue-200,#bfdbfe)">
+        <h3 style="margin-bottom:0.6rem">🎯 Academic Goals</h3>
+        <p>I aim to graduate with distinction, contribute to research publications, and develop a comprehensive portfolio of software projects that demonstrate both theoretical understanding and practical engineering skill. I intend to explore postgraduate studies in the future to deepen my specialisation in software engineering or computer systems.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════ SKILLS PAGE ══════════════ -->
+<div id="page-skills" class="page">
+  <div class="page-header">
+    <div class="container">
+      <span class="section-label">Skills</span>
+      <h1>Technical Skill Set</h1>
+      <p>A categorised overview of my current technical knowledge and tools</p>
+    </div>
+  </div>
+  <section>
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem">
+        <div>
+          <div class="skill-category">
+            <div class="skill-category-title">🎨 Frontend Development</div>
+            <div class="skill-pills">
+              <div class="skill-pill"><span>⚛️</span> React.js</div>
+              <div class="skill-pill"><span>🟨</span> JavaScript (ES6+)</div>
+              <div class="skill-pill"><span>🌐</span> HTML5</div>
+              <div class="skill-pill"><span>🎨</span> CSS3</div>
+              <div class="skill-pill"><span>📱</span> Responsive Design</div>
+              <div class="skill-pill"><span>🖼️</span> UI/UX Basics</div>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <div class="skill-category-title">⚙️ Backend Development</div>
+            <div class="skill-pills">
+              <div class="skill-pill"><span>🟩</span> Node.js</div>
+              <div class="skill-pill"><span>🚂</span> Express.js</div>
+              <div class="skill-pill"><span>🔗</span> REST API Design</div>
+              <div class="skill-pill"><span>🔐</span> Authentication</div>
+              <div class="skill-pill"><span>📦</span> npm / Package Management</div>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <div class="skill-category-title green">🗄️ Databases</div>
+            <div class="skill-pills">
+              <div class="skill-pill"><span>🐬</span> MySQL</div>
+              <div class="skill-pill"><span>🍃</span> MongoDB</div>
+              <div class="skill-pill"><span>🔍</span> SQL Queries</div>
+              <div class="skill-pill"><span>📊</span> Database Design</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="skill-category green">
+            <div class="skill-category-title">🤖 Automation &amp; No-Code</div>
+            <div class="skill-pills">
+              <div class="skill-pill"><span>🔁</span> n8n Automation</div>
+              <div class="skill-pill"><span>📈</span> Go High Level</div>
+              <div class="skill-pill"><span>🔄</span> Workflow Automation</div>
+              <div class="skill-pill"><span>🧩</span> API Integrations</div>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <div class="skill-category-title">🛠️ Tools &amp; Platforms</div>
+            <div class="skill-pills">
+              <div class="skill-pill"><span>🐙</span> Git / GitHub</div>
+              <div class="skill-pill"><span>💻</span> VS Code</div>
+              <div class="skill-pill"><span>🐧</span> Linux CLI</div>
+              <div class="skill-pill"><span>📬</span> Postman</div>
+              <div class="skill-pill"><span>☁️</span> Cloud Basics</div>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <div class="skill-category-title">💡 Core Competencies</div>
+            <div class="skill-pills">
+              <div class="skill-pill"><span>🧠</span> Problem Solving</div>
+              <div class="skill-pill"><span>📐</span> Data Structures</div>
+              <div class="skill-pill"><span>🧮</span> Algorithms</div>
+              <div class="skill-pill"><span>🤝</span> Team Collaboration</div>
+              <div class="skill-pill"><span>📝</span> Technical Writing</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-4" style="background:var(--gray-50)">
+        <h3 style="margin-bottom:0.8rem">📚 Currently Learning</h3>
+        <p style="margin-bottom:1rem">My learning journey is ongoing. Here are some areas I'm actively exploring to expand my skill set:</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
+          <span class="badge badge-blue">TypeScript</span>
+          <span class="badge badge-blue">Next.js</span>
+          <span class="badge badge-green">Docker</span>
+          <span class="badge badge-gray">GraphQL</span>
+          <span class="badge badge-gray">Python</span>
+          <span class="badge" style="background:#fef9c3;color:#854d0e">Machine Learning Basics</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════ RESEARCH PAGE ══════════════ -->
+<div id="page-research" class="page">
+  <div class="page-header">
+    <div class="container">
+      <span class="section-label">Research &amp; Interests</span>
+      <h1>Academic Research Interests</h1>
+      <p>Exploring the frontiers of computer science through academic curiosity and inquiry</p>
+    </div>
+  </div>
+  <section>
+    <div class="container">
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:3rem">
+        <div>
+          <span class="section-label">Research Areas</span>
+          <h2 class="section-title">Interests &amp; Focus Areas</h2>
+          <div class="divider"></div>
+          <div class="card-grid card-grid-2" style="margin-bottom:2.5rem">
+            <div class="card">
+              <div style="font-size:2rem;margin-bottom:0.8rem">🌐</div>
+              <h3>Web Technologies &amp; Engineering</h3>
+              <p style="font-size:0.88rem;margin-top:0.5rem">Investigating modern web architectures, progressive web apps, performance optimisation, and the evolution of web standards. Interested in scalable frontend systems and API design patterns.</p>
+            </div>
+            <div class="card">
+              <div style="font-size:2rem;margin-bottom:0.8rem">🤖</div>
+              <h3>Automation &amp; Workflow Systems</h3>
+              <p style="font-size:0.88rem;margin-top:0.5rem">Exploring intelligent automation in software workflows, no-code/low-code platforms, and the potential for AI-assisted process optimisation in business and academic settings.</p>
+            </div>
+            <div class="card">
+              <div style="font-size:2rem;margin-bottom:0.8rem">📊</div>
+              <h3>Software Engineering Practices</h3>
+              <p style="font-size:0.88rem;margin-top:0.5rem">Interested in software development methodologies, code quality, testing frameworks, DevOps practices, and best approaches for building maintainable, scalable systems.</p>
+            </div>
+            <div class="card">
+              <div style="font-size:2rem;margin-bottom:0.8rem">🧠</div>
+              <h3>Emerging Technologies</h3>
+              <p style="font-size:0.88rem;margin-top:0.5rem">Actively following developments in artificial intelligence, machine learning applications in software engineering, and the broader intersection of CS with real-world problem solving.</p>
+            </div>
+          </div>
+
+          <h3 style="margin-bottom:1rem">Future Research Goals</h3>
+          <div class="card" style="background:var(--blue-50);border-color:var(--blue-200,#bfdbfe)">
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:0.9rem">
+              <li style="display:flex;gap:0.8rem"><span style="color:var(--blue-600);font-weight:700">→</span><p style="margin:0;font-size:0.9rem">Publish research papers on web technology trends and software engineering practices through peer-reviewed journals and conferences.</p></li>
+              <li style="display:flex;gap:0.8rem"><span style="color:var(--blue-600);font-weight:700">→</span><p style="margin:0;font-size:0.9rem">Collaborate with faculty on academic projects bridging theoretical computer science with practical software development.</p></li>
+              <li style="display:flex;gap:0.8rem"><span style="color:var(--blue-600);font-weight:700">→</span><p style="margin:0;font-size:0.9rem">Explore research opportunities in automation systems, with a focus on improving developer productivity using AI-assisted tools.</p></li>
+              <li style="display:flex;gap:0.8rem"><span style="color:var(--blue-600);font-weight:700">→</span><p style="margin:0;font-size:0.9rem">Contribute to open-source projects that align with research interests, building a public track record of contributions.</p></li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <span class="section-label">Keywords</span>
+          <h3 style="margin-bottom:1rem">Research Keywords</h3>
+          <div>
+            <span class="interest-chip">💻 Computer Science</span>
+            <span class="interest-chip">🏗️ Software Engineering</span>
+            <span class="interest-chip">🌐 Full Stack Dev</span>
+            <span class="interest-chip">⚛️ React.js</span>
+            <span class="interest-chip">🟩 Node.js</span>
+            <span class="interest-chip">🗄️ MySQL</span>
+            <span class="interest-chip">🍃 MongoDB</span>
+            <span class="interest-chip">🔗 API Design</span>
+            <span class="interest-chip">🤖 n8n Automation</span>
+            <span class="interest-chip">📈 Go High Level</span>
+            <span class="interest-chip">🧠 Problem Solving</span>
+            <span class="interest-chip">🎨 Web Development</span>
+          </div>
+
+          <div class="card mt-4" style="background:var(--green-100);border-color:var(--green-400)">
+            <h4 style="color:var(--green-600);margin-bottom:0.6rem">🔬 ORCID Profile</h4>
+            <p style="font-size:0.85rem;margin-bottom:0.8rem">I maintain an active ORCID researcher profile to establish my academic identity and prepare for future publications.</p>
+            <a href="https://orcid.org/0009-0002-8815-2692" target="_blank" class="btn btn-green" style="font-size:0.82rem;padding:0.6rem 1rem">View ORCID →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════ ACHIEVEMENTS PAGE ══════════════ -->
+<div id="page-achievements" class="page">
+  <div class="page-header">
+    <div class="container">
+      <span class="section-label">Achievements &amp; Awards</span>
+      <h1>Honours &amp; Distinctions</h1>
+      <p>Recognition of academic excellence, merit, and leadership</p>
+    </div>
+  </div>
+  <section>
+    <div class="container">
+      <span class="section-label">Honours</span>
+      <h2 class="section-title">Awards &amp; Scholarships</h2>
+      <div class="divider"></div>
+      <div class="card-grid card-grid-2 mb-4">
+        <div class="achievement-card">
+          <div class="achievement-icon ach-gold">🏆</div>
+          <div class="achievement-body">
+            <h3>Hunhar Scholarship</h3>
+            <div style="display:flex;align-items:center;gap:0.4rem;margin:0.3rem 0"><span class="badge badge-green">Government of Punjab</span></div>
+            <p>Awarded the prestigious Hunhar Scholarship by the Government of Punjab, recognising academic merit and potential. This government scholarship supports deserving students in pursuing higher education in Pakistan.</p>
+          </div>
+        </div>
+        <div class="achievement-card">
+          <div class="achievement-icon ach-blue">💻</div>
+          <div class="achievement-body">
+            <h3>Laptop Award</h3>
+            <div style="display:flex;align-items:center;gap:0.4rem;margin:0.3rem 0"><span class="badge badge-blue">Government of Punjab</span></div>
+            <p>Received a laptop under the Government of Punjab's student merit programme, acknowledging academic performance and commitment. This award has been instrumental in advancing my software development journey.</p>
+          </div>
+        </div>
+      </div>
+
+      <span class="section-label">Leadership</span>
+      <h2 class="section-title">Leadership &amp; Service</h2>
+      <div class="divider"></div>
+      <div class="achievement-card mb-4">
+        <div class="achievement-icon ach-green">👥</div>
+        <div class="achievement-body">
+          <h3>Student Representative</h3>
+          <div style="display:flex;align-items:center;gap:0.4rem;margin:0.3rem 0"><span class="badge badge-gray">District Education Office, Layyah</span></div>
+          <p>Served as a Student Representative for the District Education Office in Layyah, Punjab. In this role, I acted as a liaison between the student body and district educational administration, advocating for student interests, communicating institutional needs, and contributing to educational initiatives at the district level. This experience has sharpened my communication, representation, and leadership skills.</p>
+        </div>
+      </div>
+
+      <div class="card" style="background:var(--gray-50);border-style:dashed;border-color:var(--gray-300)">
+        <div style="text-align:center;padding:1rem">
+          <div style="font-size:2rem;margin-bottom:0.5rem">🌟</div>
+          <h3 style="margin-bottom:0.4rem">More Achievements Coming</h3>
+          <p style="font-size:0.88rem;color:var(--gray-500)">As I progress through my degree and professional journey, this section will be updated with new certifications, competition results, and academic achievements.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════ PROJECTS PAGE ══════════════ -->
+<div id="page-projects" class="page">
+  <div class="page-header">
+    <div class="container">
+      <span class="section-label">Projects</span>
+      <h1>Software Projects</h1>
+      <p>A showcase of my academic and personal software development work</p>
+    </div>
+  </div>
+  <section>
+    <div class="container">
+      <span class="section-label">Portfolio</span>
+      <h2 class="section-title">Project Showcase</h2>
+      <div class="divider"></div>
+      <p class="section-sub">I am actively building projects as part of my CS studies and personal development. This portfolio will grow throughout my degree — check back regularly for updates.</p>
+
+      <div class="card-grid card-grid-3" style="margin-bottom:2.5rem">
+        <div class="project-placeholder">
+          <div class="ph-icon">🌐</div>
+          <h3>Full Stack Web App</h3>
+          <p>React.js frontend + Node.js/Express backend with MySQL database — coming soon.</p>
+          <div style="margin-top:1rem"><span class="badge badge-blue">React.js</span> <span class="badge badge-gray">Node.js</span></div>
+        </div>
+        <div class="project-placeholder">
+          <div class="ph-icon">🤖</div>
+          <h3>n8n Automation Workflow</h3>
+          <p>An end-to-end automated business workflow built using n8n and REST API integrations.</p>
+          <div style="margin-top:1rem"><span class="badge badge-green">n8n</span> <span class="badge badge-gray">APIs</span></div>
+        </div>
+        <div class="project-placeholder">
+          <div class="ph-icon">📱</div>
+          <h3>Responsive Portfolio Site</h3>
+          <p>A personal portfolio website demonstrating frontend development skills with modern CSS and JavaScript.</p>
+          <div style="margin-top:1rem"><span class="badge badge-blue">HTML/CSS</span> <span class="badge badge-gray">JavaScript</span></div>
+        </div>
+        <div class="project-placeholder">
+          <div class="ph-icon">🗄️</div>
+          <h3>Database Management System</h3>
+          <p>A CRUD application with MySQL backend demonstrating relational database design principles.</p>
+          <div style="margin-top:1rem"><span class="badge badge-blue">MySQL</span> <span class="badge badge-gray">Node.js</span></div>
+        </div>
+        <div class="project-placeholder">
+          <div class="ph-icon">🔗</div>
+          <h3>RESTful API Service</h3>
+          <p>A well-documented RESTful API service built with Node.js, Express, and MongoDB.</p>
+          <div style="margin-top:1rem"><span class="badge badge-blue">Express.js</span> <span class="badge badge-green">MongoDB</span></div>
+        </div>
+        <div class="project-placeholder">
+          <div class="ph-icon">📈</div>
+          <h3>Academic Research Tool</h3>
+          <p>A tool to support academic research workflows — concept aligned with CS research interests.</p>
+          <div style="margin-top:1rem"><span class="badge badge-gray">Research</span> <span class="badge badge-green">In Planning</span></div>
+        </div>
+      </div>
+
+      <div style="text-align:center">
+        <p style="color:var(--gray-500);font-size:0.88rem;margin-bottom:1rem">All projects will be available on GitHub once completed.</p>
+        <a href="https://github.com/ameermuavia" target="_blank" class="btn btn-outline">🐙 Visit GitHub Profile</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════ PUBLICATIONS PAGE ══════════════ -->
+<div id="page-publications" class="page">
+  <div class="page-header">
+    <div class="container">
+      <span class="section-label">Publications</span>
+      <h1>Academic Publications</h1>
+      <p>Research output and academic contributions</p>
+    </div>
+  </div>
+  <section>
+    <div class="container" style="max-width:820px">
+      <div class="orcid-banner">
+        <div>
+          <div class="orcid-logo">🔬</div>
+        </div>
+        <div class="orcid-text" style="flex:1">
+          <h3>ORCID Researcher Profile</h3>
+          <p>I maintain a verified ORCID iD, establishing my persistent academic identity for future research contributions and publications.</p>
+          <div class="orcid-id">ORCID iD: 0009-0002-8815-2692</div>
+        </div>
+        <a href="https://orcid.org/0009-0002-8815-2692" target="_blank" class="btn btn-green">View Profile →</a>
+      </div>
+
+      <span class="section-label">Research Output</span>
+      <h2 class="section-title">Publications &amp; Contributions</h2>
+      <div class="divider"></div>
+
+      <div class="card" style="border-style:dashed;margin-bottom:1.5rem;text-align:center;padding:2.5rem">
+        <div style="font-size:2.5rem;margin-bottom:1rem">📝</div>
+        <h3 style="margin-bottom:0.5rem">Publications Coming Soon</h3>
+        <p style="color:var(--gray-500);font-size:0.9rem;max-width:480px;margin:0 auto">As a first-year CS student, I am currently building the foundational knowledge needed for academic research. I intend to contribute my first publication during my undergraduate studies.</p>
+      </div>
+
+      <div class="card" style="background:var(--blue-50);border-color:var(--blue-200,#bfdbfe)">
+        <h3 style="margin-bottom:0.8rem">📌 Research Agenda</h3>
+        <p style="margin-bottom:0.8rem">Planned areas for future academic contributions include:</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.6rem">
+          <li style="display:flex;gap:0.7rem;font-size:0.9rem"><span>•</span> Web application performance and scalability in developing-world contexts</li>
+          <li style="display:flex;gap:0.7rem;font-size:0.9rem"><span>•</span> Automation tool design for small and medium-sized enterprises</li>
+          <li style="display:flex;gap:0.7rem;font-size:0.9rem"><span>•</span> Practical applications of software engineering principles in academic settings</li>
+          <li style="display:flex;gap:0.7rem;font-size:0.9rem"><span>•</span> Open-source contributions and their impact on software quality</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════ CERTIFICATIONS PAGE ══════════════ -->
+<div id="page-certifications" class="page">
+  <div class="page-header">
+    <div class="container">
+      <span class="section-label">Certifications</span>
+      <h1>Certifications &amp; Credentials</h1>
+      <p>Professional certifications and verified learning achievements</p>
+    </div>
+  </div>
+  <section>
+    <div class="container">
+      <span class="section-label">Active Platforms</span>
+      <h2 class="section-title">Learning &amp; Certification Platforms</h2>
+      <div class="divider"></div>
+      <div class="card-grid card-grid-2 mb-4">
+        <div class="cert-card">
+          <div class="cert-logo">🌐</div>
+          <div>
+            <h4>Cisco Learning Network</h4>
+            <p style="font-size:0.82rem;color:var(--gray-500);margin-top:0.2rem">Active learner on Cisco's official platform. Engaging with networking fundamentals, cybersecurity basics, and IT essentials.</p>
+            <div style="margin-top:0.6rem"><span class="badge badge-blue">Active Profile</span></div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-logo" style="background:linear-gradient(135deg,#a855f7,#7c3aed)">💡</div>
+          <div>
+            <h4>Loveable Platform</h4>
+            <p style="font-size:0.82rem;color:var(--gray-500);margin-top:0.2rem">Active on Loveable, exploring AI-assisted development tools and modern app-building workflows.</p>
+            <div style="margin-top:0.6rem"><span class="badge badge-gray">Active User</span></div>
+          </div>
+        </div>
+      </div>
+
+      <span class="section-label">Coming Soon</span>
+      <h2 class="section-title">Planned Certifications</h2>
+      <div class="divider"></div>
+      <div class="card-grid card-grid-3">
+        <div class="cert-card cert-placeholder">
+          <div class="cert-logo">🎓</div>
+          <div>
+            <h4>Cisco CCNA</h4>
+            <p style="font-size:0.82rem;color:var(--gray-500);margin-top:0.2rem">Networking fundamentals — planned</p>
+            <div style="margin-top:0.5rem"><span class="badge badge-gray">In Planning</span></div>
+          </div>
+        </div>
+        <div class="cert-card cert-placeholder">
+          <div class="cert-logo" style="background:var(--gray-100)">☁️</div>
+          <div>
+            <h4>AWS Cloud Practitioner</h4>
+            <p style="font-size:0.82rem;color:var(--gray-500);margin-top:0.2rem">Cloud fundamentals — planned</p>
+            <div style="margin-top:0.5rem"><span class="badge badge-gray">In Planning</span></div>
+          </div>
+        </div>
+        <div class="cert-card cert-placeholder">
+          <div class="cert-logo" style="background:var(--gray-100)">⚛️</div>
+          <div>
+            <h4>Meta Frontend Developer</h4>
+            <p style="font-size:0.82rem;color:var(--gray-500);margin-top:0.2rem">React specialisation — planned</p>
+            <div style="margin-top:0.5rem"><span class="badge badge-gray">In Planning</span></div>
+          </div>
+        </div>
+        <div class="cert-card cert-placeholder">
+          <div class="cert-logo" style="background:var(--gray-100)">🔷</div>
+          <div>
+            <h4>Microsoft Azure Fundamentals</h4>
+            <p style="font-size:0.82rem;color:var(--gray-500);margin-top:0.2rem">AZ-900 — planned</p>
+            <div style="margin-top:0.5rem"><span class="badge badge-gray">In Planning</span></div>
+          </div>
+        </div>
+        <div class="cert-card cert-placeholder">
+          <div class="cert-logo" style="background:var(--gray-100)">🟩</div>
+          <div>
+            <h4>Node.js Certification</h4>
+            <p style="font-size:0.82rem;color:var(--gray-500);margin-top:0.2rem">OpenJS Foundation — planned</p>
+            <div style="margin-top:0.5rem"><span class="badge badge-gray">In Planning</span></div>
+          </div>
+        </div>
+        <div class="cert-card cert-placeholder">
+          <div class="cert-logo" style="background:var(--gray-100)">🐙</div>
+          <div>
+            <h4>GitHub Actions</h4>
+            <p style="font-size:0.82rem;color:var(--gray-500);margin-top:0.2rem">CI/CD workflows — planned</p>
+            <div style="margin-top:0.5rem"><span class="badge badge-gray">In Planning</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════ SOCIAL PAGE ══════════════ -->
+<div id="page-social" class="page">
+  <div class="page-header">
+    <div class="container">
+      <span class="section-label">Social Profiles</span>
+      <h1>Connect With Me</h1>
+      <p>Find me across professional networks, social platforms, and developer communities</p>
+    </div>
+  </div>
+  <section>
+    <div class="container">
+      <span class="section-label">Professional</span>
+      <h2 class="section-title">Professional Networks</h2>
+      <div class="divider"></div>
+      <div class="card-grid card-grid-3 mb-4">
+        <a href="https://linkedin.com" target="_blank" class="social-card">
+          <div class="social-icon" style="background:#0a66c2">💼</div>
+          <div><h4>LinkedIn</h4><p>Professional profile &amp; career network</p></div>
+        </a>
+        <a href="https://github.com/ameermuavia" target="_blank" class="social-card">
+          <div class="social-icon" style="background:#24292e">🐙</div>
+          <div><h4>GitHub</h4><p>Code repositories &amp; open source work</p></div>
+        </a>
+        <a href="https://orcid.org/0009-0002-8815-2692" target="_blank" class="social-card">
+          <div class="social-icon" style="background:#a6ce39">🔬</div>
+          <div><h4>ORCID</h4><p>Academic researcher profile</p></div>
+        </a>
+        <a href="https://learningnetwork.cisco.com" target="_blank" class="social-card">
+          <div class="social-icon" style="background:#0076CE">🌐</div>
+          <div><h4>Cisco Learning Network</h4><p>Networking &amp; IT certifications</p></div>
+        </a>
+        <a href="https://loveable.ai" target="_blank" class="social-card">
+          <div class="social-icon" style="background:linear-gradient(135deg,#a855f7,#7c3aed)">💡</div>
+          <div><h4>Loveable</h4><p>AI-assisted development platform</p></div>
+        </a>
+      </div>
+
+      <span class="section-label">Social Media</span>
+      <h2 class="section-title">Social Platforms</h2>
+      <div class="divider"></div>
+      <div class="card-grid card-grid-3">
+        <a href="https://x.com" target="_blank" class="social-card">
+          <div class="social-icon" style="background:#000">✖️</div>
+          <div><h4>X (Twitter)</h4><p>Tech thoughts &amp; updates</p></div>
+        </a>
+        <a href="https://facebook.com" target="_blank" class="social-card">
+          <div class="social-icon" style="background:#1877f2">📘</div>
+          <div><h4>Facebook</h4><p>Personal &amp; community posts</p></div>
+        </a>
+        <a href="https://threads.net" target="_blank" class="social-card">
+          <div class="social-icon" style="background:#000">🧵</div>
+          <div><h4>Threads</h4><p>Short-form content &amp; ideas</p></div>
+        </a>
+        <a href="https://bsky.app" target="_blank" class="social-card">
+          <div class="social-icon" style="background:#0085ff">🦋</div>
+          <div><h4>Bluesky</h4><p>Open social web presence</p></div>
+        </a>
+        <a href="https://instagram.com" target="_blank" class="social-card">
+          <div class="social-icon" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)">📸</div>
+          <div><h4>Instagram</h4><p>Life moments &amp; creativity</p></div>
+        </a>
+      </div>
+
+      <div class="card mt-4" style="background:var(--blue-50);border-color:var(--blue-200,#bfdbfe);text-align:center;padding:2rem">
+        <p style="color:var(--gray-700);font-size:0.92rem">💡 <strong>Pro tip:</strong> For professional collaborations and project inquiries, LinkedIn or email are the best ways to reach me. GitHub is the best place to follow my coding journey.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════ CONTACT PAGE ══════════════ -->
+<div id="page-contact" class="page">
+  <div class="page-header">
+    <div class="container">
+      <span class="section-label">Contact</span>
+      <h1>Get In Touch</h1>
+      <p>Open to collaborations, opportunities, and conversations about technology</p>
+    </div>
+  </div>
+  <section>
+    <div class="container">
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:3rem;align-items:start">
+        <div>
+          <span class="section-label">Send a Message</span>
+          <h2 class="section-title">Let's Start a Conversation</h2>
+          <div class="divider"></div>
+          <p style="margin-bottom:2rem">Whether you want to discuss a project, explore a collaboration, ask about my work, or simply connect — I'd love to hear from you. I usually respond within 1–2 business days.</p>
+          <div class="contact-form">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+              <div class="form-group">
+                <label>First Name *</label>
+                <input type="text" placeholder="Your first name">
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" placeholder="Your last name">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <input type="text" placeholder="e.g. Project collaboration, Academic inquiry...">
+            </div>
+            <div class="form-group">
+              <label>Message *</label>
+              <textarea placeholder="Tell me about your project, question, or how we can collaborate..."></textarea>
+            </div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center">📬 Send Message</button>
+            <p style="font-size:0.78rem;color:var(--gray-500);text-align:center;margin-top:0.8rem">Note: This is a portfolio preview. To contact Ameer directly, use the email addresses below.</p>
+          </div>
+        </div>
+
+        <div>
+          <span class="section-label">Direct Contact</span>
+          <h3 style="margin-bottom:1rem">Contact Information</h3>
+          <a href="mailto:ameerfreelancer3@gmail.com" class="contact-info-item">
+            <span class="contact-icon">📧</span>
+            <div>
+              <div style="font-weight:600;font-size:0.88rem">Primary Email</div>
+              <div style="font-size:0.8rem;color:var(--gray-600)">ameerfreelancer3@gmail.com</div>
+            </div>
+          </a>
+          <a href="mailto:muhammadameermuavia5@gmail.com" class="contact-info-item">
+            <span class="contact-icon">📧</span>
+            <div>
+              <div style="font-weight:600;font-size:0.88rem">Academic Email</div>
+              <div style="font-size:0.8rem;color:var(--gray-600)">muhammadameermuavia5@gmail.com</div>
+            </div>
+          </a>
+          <div class="contact-info-item" style="cursor:default">
+            <span class="contact-icon">📍</span>
+            <div>
+              <div style="font-weight:600;font-size:0.88rem">Location</div>
+              <div style="font-size:0.8rem;color:var(--gray-600)">Layyah, Punjab, Pakistan</div>
+            </div>
+          </div>
+          <div class="contact-info-item" style="cursor:default">
+            <span class="contact-icon">🎓</span>
+            <div>
+              <div style="font-weight:600;font-size:0.88rem">Institution</div>
+              <div style="font-size:0.8rem;color:var(--gray-600)">University of Layyah</div>
+            </div>
+          </div>
+
+          <div class="card mt-4" style="text-align:center">
+            <h4 style="margin-bottom:0.5rem">Open For</h4>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;justify-content:center;margin-top:0.5rem">
+              <span class="badge badge-blue">Collaborations</span>
+              <span class="badge badge-green">Internships</span>
+              <span class="badge badge-blue">Freelance Projects</span>
+              <span class="badge badge-gray">Networking</span>
+              <span class="badge badge-gray">Research</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:3rem;padding:2rem;background:var(--blue-50);border-radius:var(--radius)">
+        <h3 style="margin-bottom:0.5rem">Thank You for Visiting</h3>
+        <p style="color:var(--gray-600);max-width:560px;margin:0 auto">I'm grateful for every connection and conversation. Whether you're a fellow student, a professional, or someone passionate about technology — let's build something together.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-name">Ameer Muavia</div>
+    <p style="margin-bottom:0.5rem">CS Student · Software Engineer · Pakistan</p>
+    <p style="margin-bottom:1rem;font-size:0.8rem">
+      <a href="https://orcid.org/0009-0002-8815-2692" target="_blank">ORCID: 0009-0002-8815-2692</a>
+    </p>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('about')">About</a>
+      <a href="#" onclick="showPage('education')">Education</a>
+      <a href="#" onclick="showPage('skills')">Skills</a>
+      <a href="#" onclick="showPage('projects')">Projects</a>
+      <a href="#" onclick="showPage('publications')">Publications</a>
+      <a href="#" onclick="showPage('contact')">Contact</a>
+    </div>
+    <p style="font-size:0.78rem;margin-top:1rem;color:rgba(255,255,255,0.4)">© 2024–2025 Ameer Muavia · Layyah, Punjab, Pakistan</p>
+  </div>
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('page-' + id);
+  if (el) {
+    el.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  // close mobile nav
+  document.getElementById('nav-links').classList.remove('open');
+}
+
+function toggleMobileNav() {
+  document.getElementById('nav-links').classList.toggle('open');
+}
+
+// Keyboard nav
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('nav-links').classList.remove('open');
+});
+</script>
+</body>
+</html>
